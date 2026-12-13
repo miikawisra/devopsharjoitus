@@ -1,0 +1,29 @@
+
+name: Angular CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hae projektin koodi
+        uses: actions/checkout@v4
+
+      - name: Ota Node.js käyttöön
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Asenna riippuvuudet
+        run: npm ci
+
+      - name: Rakenna Angular-sovellus
+        run: npm run build
