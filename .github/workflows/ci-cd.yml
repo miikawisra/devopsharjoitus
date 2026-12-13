@@ -27,3 +27,6 @@ jobs:
 
       - name: Rakenna Angular-sovellus
         run: npm run build
+
+      - name: Suorita testit
+        run: npm test -- --watch=false --browsers=ChromeHeadless
