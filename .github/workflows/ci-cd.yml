@@ -52,3 +52,19 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:latest
             ghcr.io/${{ github.repository }}:${{ github.sha }}
+      - name: Testaa julkaistu Docker-image
+        if: github.event_name == 'push'
+        run: |
+          docker pull ghcr.io/${{ github.repository }}:latest
+          docker run -d --name angular-app -p 8080:80 ghcr.io/${{ github.repository }}:latest
+
+          for i in {1..10}; do
+            if curl --fail http://localhost:8080/; then
+              echo "Sovellus vastaa onnistuneesti."
+              exit 0
+            fi
+            sleep 3
+          done
+
+          docker logs angular-app
+          exit 1
